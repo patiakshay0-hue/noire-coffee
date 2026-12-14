@@ -8,7 +8,6 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
 import Navigation from './components/Navigation'
-import SoundToggle from './components/SoundToggle'
 import { useReducedMotion } from './hooks/device'
 import AtmosphereSection from './sections/AtmosphereSection'
 import CoffeeLabSection from './sections/CoffeeLabSection'
@@ -131,7 +130,6 @@ export default function App() {
       </main>
       <Footer />
       <CartDrawer />
-      <SoundToggle />
       <Curtain reduced={reduced} />
       <CustomCursor />
     </CartProvider>

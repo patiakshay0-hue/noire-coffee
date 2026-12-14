@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { goTo, lockScroll } from '../animations/scroll'
 import { useCart } from '../store/cart'
+import SoundToggle from './SoundToggle'
 
 export const links = [
   { id: 'home', label: 'Home' },
@@ -58,6 +59,7 @@ export default function Navigation() {
           ))}
         </nav>
         <div className="nav-actions">
+          <SoundToggle />
           <button className="icon-btn" onClick={() => setBag(true)} aria-label={`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`}>
             <ShoppingBag size={20} strokeWidth={1.4} />
             {count > 0 && <span className="badge">{count}</span>}

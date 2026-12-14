@@ -76,7 +76,7 @@ export default function Footer() {
       </p>
       <p className="text-sm opacity-60 mt-6">© {new Date().getFullYear()} NOIRÉ. A fictional coffee house, designed as a concept.</p>
       <details>
-        <summary>Photo credits</summary>
+        <summary>Photo and music credits</summary>
         <ul>
           {credits.map((c) => (
             <li key={c.name}>
@@ -87,7 +87,7 @@ export default function Footer() {
             </li>
           ))}
         </ul>
-        <p>Images are resized from the originals and colour graded on screen. All are from Wikimedia Commons.</p>
+        <p>Images are resized from the originals and colour graded on screen. All files are from Wikimedia Commons.</p>
       </details>
     </footer>
   )

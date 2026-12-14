@@ -22,3 +22,9 @@ All photographs are from Wikimedia Commons, resized and converted to WebP. The s
 | images/origin-ethiopia.webp | [Coffee ceremony of Ethiopia and Eritrea 4.jpg](https://commons.wikimedia.org/wiki/File:Coffee_ceremony_of_Ethiopia_and_Eritrea_4.jpg) | ProtoplasmaKid | CC BY-SA 4.0 |
 | images/origin-colombia.webp | [Valle del Cocora junio 2025 03.jpg](https://commons.wikimedia.org/wiki/File:Valle_del_Cocora_junio_2025_03.jpg) | AmiGueko | CC BY-SA 4.0 |
 | images/origin-brazil.webp | [Antonio Ferrigno - A Colheita, Acervo do Museu Paulista da USP.jpg](https://commons.wikimedia.org/wiki/File:Antonio_Ferrigno_-_A_Colheita,_Acervo_do_Museu_Paulista_da_USP.jpg) | Antonio Ferrigno | Public domain |
+
+## Music
+
+| File | Title | Author | Licence |
+|---|---|---|---|
+| audio/smooth-jazz-night.mp3 | [Smooth Jazz Night](https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-smoothjazznight.mp3) | Jason Shaw, music by audionautix.com | CC BY 3.0 |
