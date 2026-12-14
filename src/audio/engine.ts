@@ -1,7 +1,6 @@
-/** All sound is synthesised in the browser, so there are no third-party audio files. */
+/** Café ambience synthesised in the browser. Background music is the YouTube player in MusicPlayer. */
 let ctx: AudioContext | null = null
 let master: GainNode
-let musicBus: GainNode
 let timers: number[] = []
 
 function noiseBuffer(ac: AudioContext, brown: boolean) {
@@ -66,29 +65,18 @@ function clink() {
   tone(f * 1.51, t + 0.01, 0.3, 0.012, master)
 }
 
-const chords = [[110, 164.8, 261.6, 329.6, 493.9], [87.3, 174.6, 261.6, 329.6, 440], [130.8, 196, 246.9, 329.6, 392], [98, 146.8, 246.9, 293.7, 440]]
-let chord = 0
-function pad() {
-  const t = ctx!.currentTime
-  chords[chord++ % chords.length].forEach((f, n) => tone(f, t + n * 0.18, 9, 0.035, musicBus, 2.5))
-}
-
-export async function startAudio(withMusic: boolean) {
+export async function startAudio() {
   if (!ctx) {
     ctx = new AudioContext()
     master = ctx.createGain()
     master.gain.value = 0
     master.connect(ctx.destination)
-    musicBus = ctx.createGain()
-    musicBus.gain.value = withMusic ? 1 : 0
-    musicBus.connect(master)
     noise(true, 'lowpass', 520, 0.11).src.start()
     noise(false, 'bandpass', 1100, 0.004).src.start()
   }
   await ctx.resume()
   timers.forEach(clearInterval)
-  timers = [window.setInterval(pad, 7600), window.setInterval(clink, 5300), window.setInterval(machineSound, 17000)]
-  pad()
+  timers = [window.setInterval(clink, 5300), window.setInterval(machineSound, 17000)]
   master.gain.cancelScheduledValues(ctx.currentTime)
   master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.6)
   machineSound()
@@ -102,8 +90,4 @@ export function stopAudio() {
   master.gain.setTargetAtTime(0, ctx.currentTime, 0.15)
   const ac = ctx
   window.setTimeout(() => { if (!timers.length) void ac.suspend() }, 800)
-}
-
-export function setMusic(on: boolean) {
-  if (ctx) musicBus.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.4)
 }
