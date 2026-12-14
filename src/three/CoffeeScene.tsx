@@ -33,12 +33,12 @@ function Rig({ reduced }: { reduced: boolean }) {
   useFrame(({ camera, size, scene }, delta) => {
     const aspect = size.width / size.height
     const portrait = aspect < 0.9
-    const distance = portrait ? 9.8 / Math.max(aspect, 0.45) : aspect < 1.4 ? 10.4 : 8.6
+    const distance = portrait ? Math.max(15.5, 9.8 / Math.max(aspect, 0.45)) : aspect < 1.4 ? 10.4 : 8.6
     const shift = portrait ? 0 : -Math.min(2, aspect * 1.12) * hero.reveal
     const x = shift + pointer.current.x * 0.3
     const y = lerp(2.7, 2.1, hero.dolly) - pointer.current.y * 0.2 + hero.scroll * 2.6
     const z = lerp(distance + 4.5, distance, hero.dolly) - hero.scroll * 2.2
-    const ly = portrait ? 1.05 - distance * 0.15 * hero.reveal : 1.05
+    const ly = portrait ? 1.05 - distance * (aspect > 0.6 ? 0.17 : 0.15) * hero.reveal : 1.05
     const k = first.current ? 1000 : 3.5
     first.current = false
     camera.position.set(damp(camera.position.x, x, k, delta), damp(camera.position.y, y, k, delta), damp(camera.position.z, z, k, delta))
