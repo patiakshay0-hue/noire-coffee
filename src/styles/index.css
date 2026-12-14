@@ -77,13 +77,12 @@
   .loader-word { font-family: var(--font-display); font-size: clamp(2.5rem, 9vw, 5rem); letter-spacing: .35em; padding-left: .35em; color: transparent; background: linear-gradient(to top, var(--color-champagne) var(--p), rgba(241,230,211,.12) var(--p)); -webkit-background-clip: text; background-clip: text; }
   .loader-count { font-variant-numeric: tabular-nums; color: rgba(241,230,211,.6); font-size: .9rem; }
 
-  /* cursor */
-  .cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; border-radius: 50%; translate: -50% -50%; }
-  .cursor-dot { width: 6px; height: 6px; background: var(--color-champagne); }
-  .cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(216,189,138,.55); transition: width .35s var(--ease), height .35s var(--ease), background .35s; }
-  .cursor-ring.is-hot { width: 64px; height: 64px; background: rgba(216,189,138,.12); }
-  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-grab] { cursor: none; }
-  .has-cursor input { cursor: text; }
+  /* cursor: a coffee bean; its upper tip is the click point */
+  @media (pointer: fine) {
+    body { cursor: url('/src/styles/cursor-bean.svg') 7 7, auto; }
+    body :is(a, button:not(:disabled), summary, label) { cursor: url('/src/styles/cursor-bean-hover.svg') 7 7, pointer; }
+    body input { cursor: text; }
+  }
 
   .sound-btn[aria-pressed='true'] { color: var(--color-champagne); }
   .sound-btn[aria-pressed='false'] { color: rgba(241,230,211,.55); }
@@ -268,7 +267,6 @@
   .music-dock iframe { display: block; width: 200px; height: 200px; }
   .music-dock div:first-child { min-height: 200px; }
   .music-dock p { padding: .35rem .6rem .45rem; font-size: .72rem; line-height: 1.35; color: rgba(241,230,211,.6); }
-  .has-cursor .music-dock { cursor: auto; }
   .has-music .hero-skip { right: auto; left: var(--gutter); }
   @media (max-width: 820px) { .music-dock { right: .75rem; } }
 }

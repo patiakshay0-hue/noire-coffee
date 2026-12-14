@@ -3,7 +3,6 @@ import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from './animations/gsapConfig'
 import { lockScroll, scrollToY, scroller } from './animations/scroll'
 import CartDrawer from './components/CartDrawer'
-import CustomCursor from './components/CustomCursor'
 import ErrorBoundary from './components/ErrorBoundary'
 import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
@@ -131,7 +130,6 @@ export default function App() {
       <Footer />
       <CartDrawer />
       <Curtain reduced={reduced} />
-      <CustomCursor />
     </CartProvider>
   )
 }
