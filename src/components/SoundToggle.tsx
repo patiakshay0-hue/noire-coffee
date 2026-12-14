@@ -58,6 +58,14 @@ export default function SoundToggle() {
 
   useEffect(() => () => stopAudio(), [])
 
+  // On phones the player sits at the top over the opening cup, then drops to the bottom so headings stay readable.
+  useEffect(() => {
+    const onScroll = () => document.documentElement.classList.toggle('past-hero', window.scrollY > window.innerHeight * 0.7)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   useEffect(() => {
     if (!music || failed) return
     let cancelled = false

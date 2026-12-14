@@ -273,3 +273,9 @@
   @media (max-width: 820px) { .music-dock { right: .75rem; } }
 }
 @layer components { @media (max-width: 820px) { .has-music .lab-lights { top: 21.5rem; } } }
+@layer components {
+  @media (max-width: 820px) {
+    .past-hero .music-dock { top: auto; bottom: .75rem; }
+    .has-music .lab-lights { top: 11.5rem; }
+  }
+}
