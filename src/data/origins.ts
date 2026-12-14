@@ -1,0 +1,5 @@
+export const origins = [
+  { country: 'Ethiopia', image: 'origin-ethiopia', caption: 'A coffee ceremony, where the story of the bean is still told by hand.', alt: 'Painted cups and a clay jebena arranged for an Ethiopian coffee ceremony', origin: 'Yirgacheffe, Gedeo highlands, 1,700 to 2,200 m', flavor: 'Bergamot, apricot and black tea', roast: 'Light, to keep the florals intact', aroma: 'Jasmine and lemon blossom' },
+  { country: 'Colombia', image: 'origin-colombia', caption: 'Cloud sits low over the Andean slopes, slowing the cherry as it ripens.', alt: 'Mist over green hills and wax palms in the Cocora valley, Colombia', origin: 'Huila, southern Andes, 1,500 to 1,900 m', flavor: 'Red apple, panela and cocoa', roast: 'Medium, for sweetness and body', aroma: 'Brown sugar and ripe fruit' },
+  { country: 'Brazil', image: 'origin-brazil', caption: 'A Colheita, Antonio Ferrigno’s painting of a São Paulo coffee harvest.', alt: 'Antonio Ferrigno painting of workers harvesting coffee in Brazil', origin: 'Sul de Minas, 900 to 1,300 m', flavor: 'Hazelnut, milk chocolate and toffee', roast: 'Medium-dark, round and low in acidity', aroma: 'Toasted nuts and cocoa' },
+]
