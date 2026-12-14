@@ -31,8 +31,8 @@ src/audio/       sound synthesised in the browser
 ## Notes
 
 - The cups, beans, liquid and steam are built in code, so there are no model files to download.
-- Background music is "Smooth Jazz Night" by Jason Shaw (audionautix.com, CC BY 3.0), stored in `assets/audio`. It is on by default and starts on the first tap, click or key press.
+- Background music is "Barista's Silent Work" by RAW AND ROAST, played through YouTube's embedded player. It is on by default and starts on the first tap, click or key press. The player stays visible because YouTube requires it.
 - Café sounds are generated with the Web Audio API and are off until a visitor turns them on.
 - The bag, checkout, newsletter and contact details are placeholders. Nothing is sent or charged.
 - Phones and low-power devices get fewer particles and no post-processing. Without WebGL 2 the site shows photographs instead of 3D.
-- Photo and music licences are listed in [assets/CREDITS.md](assets/CREDITS.md).
+- Photo licences are listed in [assets/CREDITS.md](assets/CREDITS.md).

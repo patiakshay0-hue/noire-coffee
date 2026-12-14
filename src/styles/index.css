@@ -261,3 +261,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* background music player: YouTube requires it to stay visible and at least 200 x 200 */
+@layer components {
+  .music-dock { position: fixed; z-index: 44; top: 5rem; right: 1rem; width: 200px; background: #0c0705; border: 1px solid rgba(216,189,138,.3); box-shadow: 0 1rem 3rem #000a; }
+  .music-dock iframe { display: block; width: 200px; height: 200px; }
+  .music-dock div:first-child { min-height: 200px; }
+  .music-dock p { padding: .35rem .6rem .45rem; font-size: .72rem; line-height: 1.35; color: rgba(241,230,211,.6); }
+  .has-cursor .music-dock { cursor: auto; }
+  .has-music .hero-skip { right: auto; left: var(--gutter); }
+  @media (max-width: 820px) { .music-dock { right: .75rem; } }
+}
+@layer components { @media (max-width: 820px) { .has-music .lab-lights { top: 21.5rem; } } }
